@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Haven - Home</title>
+
+    <!-- Google Fonts for professional typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ====================
+           INDEX.HTML - OWN CSS
+           Professional + Animated Bookstore Home
+           ==================== */
+
+        :root {
+            --primary: #3a506b;       /* Deep navy-blue */
+            --accent:  #e07a5f;       /* Warm terracotta */
+            --light:   #f8f1e9;       /* Cream paper */
+            --dark:    #2d2d2d;
+            --shadow:  0 12px 36px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--light) 0%, #f0e6d9 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Navigation - Slide underline + scale on hover */
+        nav {
+            background: rgba(58, 80, 107, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            transition: all 0.35s ease;
+            padding: 0.5rem 0.2rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2.5px;
+            bottom: -6px;
+            left: 50%;
+            background: var(--accent);
+            transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 80%;
+        }
+
+        nav a:hover {
+            transform: scale(1.08);
+            color: #fff9e6;
+        }
+
+        /* Hero / Main Content */
+        .hero {
+            max-width: 1100px;
+            margin: 5rem auto 4rem;
+            padding: 0 5%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeSlideUp 1.2s forwards 0.3s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            max-width: 780px;
+            margin: 0 auto 3rem;
+            color: #444;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeSlideUp 1.1s forwards 0.7s;
+        }
+
+        /* Image with hover lift + scale */
+        .hero-image {
+            max-width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin: 3rem auto;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.04) translateY(-12px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Special Offer Button - Pulse + color shift */
+        .special-btn {
+            display: inline-block;
+            padding: 1rem 2.4rem;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            font-size: 1.15rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(224,122,95,0.35);
+            animation: pulse 2.2s infinite ease-in-out;
+        }
+
+        .special-btn:hover {
+            background: #d15f4a;
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(224,122,95,0.45);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.04); }
+        }
+
+        /* Back to top */
+        footer {
+            text-align: center;
+            padding: 4rem 0 2rem;
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1          { font-size: 3.2rem; }
+            nav ul      { flex-direction: column; gap: 1.2rem; }
+            .hero       { margin: 3rem auto 3rem; }
+            .special-btn { padding: 0.9rem 2rem; font-size: 1.05rem; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="catalog.html">Catalog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to Book Haven</h1>
+        <p class="tagline">Your cozy corner for stories that matter</p>
+
+        <p class="intro-text">
+            Discover a carefully curated collection of timeless classics, gripping bestsellers, hidden gems, and inspiring non-fiction. 
+            At Book Haven, every shelf tells a story and every visitor finds a new favorite. Whether you're here for quiet reflection, 
+            thrilling escapes, or thoughtful gifts — we're delighted to welcome you home to the world of books.
+        </p>
+
+        <div class="hero-image">
+            <img src="images/bookstore.jpg" alt="Warm, inviting bookstore interior with wooden shelves and cozy reading nooks">
+        </div>
+
+        <button class="special-btn" onclick="alert('Today’s Special: 25% off ALL Fiction • Use code: HAVEN25 at checkout!')">Show Today's Special</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Book Haven • <a href="#top">Back to Top</a></p>
+    </footer>
+
+</body>
+</html>
